@@ -45,7 +45,13 @@ submodule. No packages are installed by the server at startup.
 The server script can also be called by its absolute path from another directory.
 Use `PORT=8001 ./bin/server` to select a different port.
 
-## Startup regression test
+The server accepts 1–1000 frames and 1–100 particles. Values outside those
+ranges are clamped. Missing or invalid counts use 100 frames and 30 particles.
+
+## Regression tests
+
+After setup, run `julia --project=. test/runtests.jl` to check animation
+settings, boundary reflections, and particle contact.
 
 After setup, run `python3 test/server_smoke.py`. It starts the real server from
 a temporary working directory, checks the static-file route and requests a

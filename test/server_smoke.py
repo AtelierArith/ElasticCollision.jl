@@ -30,7 +30,7 @@ with tempfile.TemporaryDirectory() as work, tempfile.TemporaryFile(mode="w+") as
                 with opener.open(base + "/robots.txt", timeout=2) as response:
                     if response.status == 200:
                         break
-            except (urllib.error.URLError, TimeoutError):
+            except (urllib.error.URLError, TimeoutError, socket.timeout):
                 pass
             if time.monotonic() >= deadline:
                 raise TimeoutError("Server did not become ready within 600 seconds")

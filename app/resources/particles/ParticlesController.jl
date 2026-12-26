@@ -19,6 +19,14 @@ Base.@kwdef struct CollisionSystem
     num_particles::Int = 30
 end
 
+# The simulation needs at least one frame and one particle.
+function animation_options(maxT, num_particles)
+    defaults = CollisionSystem()
+    frames = something(tryparse(Int, maxT), defaults.maxT)
+    particles = something(tryparse(Int, num_particles), defaults.num_particles)
+    return (maxT = clamp(frames, 1, 1000), num_particles = clamp(particles, 1, 100))
+end
+
 function setup_particle(sys::CollisionSystem)
     particles = Particle2D[]
     num_particles = sys.num_particles
